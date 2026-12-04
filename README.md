@@ -16,6 +16,7 @@ is kept in memory and drawn scaled to a 4:3 area in the middle of the panel.
 
 NOTE: unofficial mod. Use at your own risk. Your original
 ntoskrnl.exe and boot entry are never changed, so you can always go back.
+<img width="1031" height="517" alt="image" src="https://github.com/user-attachments/assets/ccfc4a7a-ec89-4cbb-af63-fd7235a834e1" />
 
 
 REQUIREMENTS
