@@ -1,4 +1,4 @@
-Vista x64 GOP boot screen - beta 1
+Vista x64 UEFI boot screen - beta 1
 ==================================
 
 Brings back the Windows Vista boot animation, the text-mode screen and readable blue screens when Vista x64
