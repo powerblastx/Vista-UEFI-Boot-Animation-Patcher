@@ -43,18 +43,18 @@ Install Steps (Existing Installation)
    Vista drive letter):
 
    Option A - Direct Replacement:
-     PatchKernel.cmd D
+     `PatchKernel.cmd D`
 
    Renames ntoskrnl.exe to ntoskrnl.orig.exe and writes the patched kernel as
    ntoskrnl.exe. If anything fails, the original kernel is restored.
 
    Option B - Dual-Boot Kernel:
-     PatchKernel.cmd D fb
+     `PatchKernel.cmd D fb`
 
    Writes the patched kernel as ntkrnlfb.exe instead. To boot it, copy your
    existing Vista boot entry and point it to the new kernel:
-     bcdedit /copy {your-id} /d "Windows Vista (GOP Boot)"
-     bcdedit /set {new-id} kernel ntkrnlfb.exe
+     `bcdedit /copy {your-id} /d "Windows Vista (GOP Boot)"`
+     `bcdedit /set {new-id} kernel ntkrnlfb.exe`
 
 4. Enable Unsigned Kernel Booting:
    Because the patched kernel is unsigned, restart into Vista, press F8, and
@@ -62,7 +62,7 @@ Install Steps (Existing Installation)
 
    To avoid pressing F8 each time, disable integrity checks on your Vista boot
    entry (find its identifier with `bcdedit /enum`):
-     bcdedit /set {your-id} nointegritychecks on
+     `bcdedit /set {your-id} nointegritychecks on`
    (You can also add `testsigning on` if needed.)
 
 Install Steps (WIM Images)
