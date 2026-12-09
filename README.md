@@ -1,4 +1,4 @@
-Windows Vista UEFI Boot Screen - Version 2.0
+Windows Vista UEFI Boot Screen Patcher
 ============================================
 
 Brings back the Windows Vista boot animation, text-mode screens, and readable
@@ -29,8 +29,8 @@ NOTE: Unofficial mod. Use at your own risk.
 
 Prerequisites
 -------------
-- OS: Windows Vista / Server 2008 x64 (SP1, SP2, or Extended).
-  RTM/LH/Win7 untested. Vista Windows PE / boot.wim is also supported.
+- OS: Windows Vista (Win 7 Support Being Added)
+  RTM/LH untested. Windows PE / boot.wim is also supported.
 - Environment: Must be run from 64-bit Windows PE or a separate Windows
   installation.
 
@@ -101,3 +101,9 @@ Credits & Compatibility
 -----------------------
 Developed with the assistance of Claude AI.
 Not guaranteed to work on all hardware configurations.
+Thanks! PBX Software
+www.powerblastx.com\software
+
+<img width="320" height="136" alt="image" src="https://github.com/user-attachments/assets/0e64d650-b796-4fd3-ab00-adeaebc299c2" />
+
+
