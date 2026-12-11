@@ -41,7 +41,8 @@ Run ``UefiBootScreen.exe`` and follow the on-screen steps.
 The GUI handles everything automatically—including direct patching, 
 creating a separate boot menu entry, and displaying live patch logs and kernel status.
 
-<img width="782" height="522" alt="GUI Screenshot" src="https://github.com/user-attachments/assets/21e3a92f-1947-4d5f-aa17-d3bcf17f2733" />
+<img width="788" height="516" alt="image" src="https://github.com/user-attachments/assets/99aadcaf-9a99-4998-9092-80d8e52cffdf" />
+
 
 
 Install Steps for Command Line (Existing Installation)
