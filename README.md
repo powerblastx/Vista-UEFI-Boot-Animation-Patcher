@@ -1,4 +1,4 @@
-Windows Vista UEFI Boot Screen Patcher
+Windows Vista / 7 UEFI Boot Screen Patcher
 ============================================
 
 Brings back the Windows Vista boot animation, text-mode screens, and readable
@@ -15,7 +15,7 @@ to legacy 640x480 16-color VGA memory that UEFI Class 3 machines no longer have.
 
 How It Works
 ------------
-This tool patches the ntoskrnl.exe on your Vista drive. It locates the 9
+This tool patches the ntoskrnl.exe on your Vista/7 drive. It locates the 9
 boot-video routines by their code patterns, adds two new sections containing a
 small framebuffer drawing engine, and redirects each routine into it.
 Everything is drawn to the linear framebuffer left by the UEFI GOP. The
@@ -25,16 +25,26 @@ of the display, and the kernel's PE checksum is updated afterward.
 If a kernel is unsupported (any of the 9 routines is not found exactly once)
 or is already patched, no changes are written.
 
-NOTE: Unofficial mod. Use at your own risk.
+NOTE: Unofficial mod. Use at your own risk. Secure boot most likely wont work with this.
 
 Prerequisites
 -------------
-- OS: Windows Vista (Win 7 Support Being Added)
-  RTM/LH untested. Windows PE / boot.wim is also supported.
+- OS Target: Windows Vista SP1+ / Windows 7 x64
+  RTM/LH is untested. Windows PE / boot.wim is also supported.
 - Environment: Must be run from 64-bit Windows PE or a separate Windows
   installation.
+- UEFI Mode (CSM off / Class 3)
 
-Install Steps (Existing Installation)
+Install Steps (GUI)
+-------------------------------------
+Run ``UefiBootScreen.exe`` and follow the on-screen steps. 
+The GUI handles everything automatically—including direct patching, 
+creating a separate boot menu entry, and displaying live patch logs and kernel status.
+
+<img width="782" height="522" alt="GUI Screenshot" src="https://github.com/user-attachments/assets/21e3a92f-1947-4d5f-aa17-d3bcf17f2733" />
+
+
+Install Steps for Command Line (Existing Installation)
 -------------------------------------
 1. Keep PatchKernel.cmd, RestoreKernel.cmd, and GopPatch.exe in the same folder.
 2. Open Command Prompt (the script will automatically request Administrator
@@ -43,18 +53,18 @@ Install Steps (Existing Installation)
    Vista drive letter):
 
    Option A - Direct Replacement:
-     `PatchKernel.cmd D`
+    ``PatchKernel.cmd D``
 
    Renames ntoskrnl.exe to ntoskrnl.orig.exe and writes the patched kernel as
    ntoskrnl.exe. If anything fails, the original kernel is restored.
 
    Option B - Dual-Boot Kernel:
-     `PatchKernel.cmd D fb`
+    ``PatchKernel.cmd D fb``
 
    Writes the patched kernel as ntkrnlfb.exe instead. To boot it, copy your
    existing Vista boot entry and point it to the new kernel:
-     `bcdedit /copy {your-id} /d "Windows Vista (GOP Boot)"`
-     `bcdedit /set {new-id} kernel ntkrnlfb.exe`
+     bcdedit /copy {your-id} /d "Windows Vista (GOP Boot)"
+     bcdedit /set {new-id} kernel ntkrnlfb.exe
 
 4. Enable Unsigned Kernel Booting:
    Because the patched kernel is unsigned, restart into Vista, press F8, and
@@ -62,10 +72,10 @@ Install Steps (Existing Installation)
 
    To avoid pressing F8 each time, disable integrity checks on your Vista boot
    entry (find its identifier with `bcdedit /enum`):
-     `bcdedit /set {your-id} nointegritychecks on`
+     bcdedit /set {your-id} nointegritychecks on
    (You can also add `testsigning on` if needed.)
 
-Install Steps (WIM Images)
+Install Steps for Command Line (WIM Images)
 --------------------------
 PatchKernel.cmd also accepts a mounted image folder (replace C and F with your
 actual drive letters):
@@ -81,6 +91,8 @@ press F8 during boot.
 
 Uninstall
 ---------
+The GUI app has restore options or you can use command line below
+
 Run RestoreKernel.cmd using the same argument you used to patch:
 
      RestoreKernel.cmd D          Restores ntoskrnl.orig.exe back to ntoskrnl.exe
@@ -89,21 +101,14 @@ Run RestoreKernel.cmd using the same argument you used to patch:
                                   with error 0xc000000f)
      RestoreKernel.cmd C:\mnt     Restores the original kernel in a mounted image
 
-<img width="1029" height="509" alt="image" src="https://github.com/user-attachments/assets/a8c45112-2f17-43a4-87b7-3214e404f9eb" />
-
-
-Future Plans
------------------------
-- Will add a GUI Installer
-- Win 7 Support
-
 Credits & Compatibility
 -----------------------
-Developed with the assistance of Claude AI.
-Not guaranteed to work on all hardware configurations.
+Developed with the assistance of Claude AI, not guaranteed to work on all hardware configurations.
+
 Thanks! PBX Software
 www.powerblastx.com\software
 
-<img width="320" height="136" alt="image" src="https://github.com/user-attachments/assets/0e64d650-b796-4fd3-ab00-adeaebc299c2" />
+
+<img width="320" height="136" alt="PBX Software Logo" src="https://github.com/user-attachments/assets/0e64d650-b796-4fd3-ab00-adeaebc299c2" />
 
 
